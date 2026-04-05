@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1E5631" />
+  <title>FarmerCast — Crop Advisory for Farmers</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Teko:wght@500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/css/style.css" />
+
+  <style>
+    /* CSS Variables */
+    :root {
+      --green:       #1E5631;
+      --green-mid:   #2D7A3A;
+      --green-light: #E8F5E9;
+      --amber:       #E6930A;
+      --amber-light: #FFF8E6;
+      --red:         #C0392B;
+      --red-light:   #FFEBEE;
+      --bg:          #F5F7F2;
+      --card:        #FFFFFF;
+      --text:        #1A1A1A;
+      --muted:       #6B7280;
+      --border:      #E2E8DF;
+      --r-card:      16px;
+      --r-chip:      12px;
+    }
+
+    * { box-sizing: border-box; }
+    body.new-layout {
+      margin: 0;
+      background: var(--bg);
+      font-family: 'Mukta', sans-serif;
+      font-size: 16px;
+      color: var(--text);
+    }
+    
+    .main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    /* SECTION 1 — STICKY HEADER */
+    .header-wrapper {
+      position: sticky;
+      top: 0;
+      background: var(--green);
+      z-index: 100;
+      width: 100%;
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .logo-icon {
+      width: 40px; height: 40px;
+      background: rgba(255,255,255,.15);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+    }
+    .logo-text {
+      font-family: 'Teko', sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: white;
+      line-height: 1;
+    }
+    .logo-tag {
+      font-size: 12px;
+      color: rgba(255,255,255,.75);
+    }
+    .header-right .lang-toggle {
+      background: rgba(255,255,255,.12);
+      border-radius: 24px;
+      padding: 4px;
+      display: flex;
+      gap: 2px;
+    }
+    .header-right .lang-btn {
+      background: transparent;
+      border: none;
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-family: 'Mukta', sans-serif;
+      font-weight: 600;
+      color: rgba(255,255,255,.7);
+      cursor: pointer;
+    }
+    .header-right .lang-btn--active {
+      background: white;
+      color: var(--green);
+    }
+
+    /* SECTION 2 — WEATHER HERO */
+    .hero-strip {
+      background: var(--green);
+      border-radius: var(--r-card);
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-strip::before {
+      content: ""; position: absolute; right: -50px; top: -50px;
+      width: 200px; height: 200px; border-radius: 50%;
+      background: rgba(255,255,255,.05);
+    }
+    .hero-strip::after {
+      content: ""; position: absolute; right: 100px; bottom: -30px;
+      width: 120px; height: 120px; border-radius: 50%;
+      background: rgba(255,255,255,.04);
+    }
+    .hero-loc { font-size: 14px; color: rgba(255,255,255,.8); margin-bottom: 4px; z-index: 1; position: relative;}
+    .hero-title { font-family: 'Teko', sans-serif; font-size: 32px; color: white; margin-bottom: 12px; z-index: 1; position: relative;}
+    .hero-pills { display: flex; gap: 12px; flex-wrap: wrap; z-index: 1; position: relative;}
+    .hero-pill {
+      background: rgba(255,255,255,.12);
+      border-radius: 10px;
+      padding: 8px 16px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .hero-pill .val { font-size: 18px; font-weight: 600; color: white; }
+    .hero-pill .lbl { font-size: 11px; color: rgba(255,255,255,.75); }
+    .hero-temp-big {
+      font-family: 'Teko', sans-serif;
+      font-size: 72px;
+      font-weight: 600;
+      color: white;
+      text-align: right;
+      z-index: 1; position: relative;
+      line-height: 1;
+    }
+    @media(max-width: 767px) {
+      .hero-strip { grid-template-columns: 1fr; }
+      .hero-temp-big { display: none; }
+    }
+
+    /* SECTION TITLES */
+    .sec-title {
+      font-size: 13px; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase; color: var(--muted);
+      display: flex; align-items: center; gap: 8px; margin-bottom: 16px;
+    }
+    .sec-title::before {
+      content: ""; width: 3px; height: 16px; background: var(--green-mid); border-radius: 2px;
+    }
+
+    /* TWO COL LAYOUT */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+    @media(max-width: 767px) { .two-col { grid-template-columns: 1fr; } }
+    
+    .crop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .crop-btn {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: var(--r-chip);
+      padding: 16px 12px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+      font-family: 'Mukta', sans-serif; font-size: 16px; font-weight: 500; cursor: pointer;
+    }
+    .crop-btn:hover { border-color: var(--green-mid); background: var(--green-light); }
+    .crop-btn--active { border-color: var(--green-mid); border-width: 2px; background: var(--green-light); color: var(--green); }
+    
+    .loc-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-card); padding: 20px; }
+    .btn-gps {
+      background: var(--green-mid); color: white; border-radius: 10px; padding: 14px;
+      font-family: 'Mukta', sans-serif; font-size: 16px; font-weight: 600; width: 100%; border: none; cursor: pointer;
+    }
+    .btn-gps:hover { background: var(--green); transform: translateY(-1px); }
+    .divider {
+      text-align: center; font-size: 13px; color: var(--muted); margin: 16px 0;
+      display: flex; align-items: center;
+    }
+    .divider::before, .divider::after { content:""; flex:1; height: 1px; background: var(--border); margin: 0 10px; }
+    .coords-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .c-input {
+      border: 1.5px solid var(--border); border-radius: 10px; padding: 11px 14px;
+      background: var(--bg); font-family: 'Mukta', sans-serif; font-size: 15px; width: 100%;
+    }
+    .c-input:focus { outline: none; border-color: var(--green-mid); }
+    
+    .btn-adv {
+      background: var(--green-mid); color: white; border-radius: 10px; padding: 14px;
+      font-family: 'Mukta', sans-serif; font-size: 16px; font-weight: 600; width: 100%; border: none; cursor: pointer;
+    }
+    .btn-adv:hover { background: var(--green); }
+
+    /* ERR/LOADING */
+    #error-banner { background: #FFF0F0; border: 1px solid #F5C6C6; border-radius: 10px; padding: 12px 16px; color: var(--red); display: flex; gap: 8px; margin-bottom: 24px; }
+    #loading-spinner { text-align: center; padding: 32px; color: var(--muted); }
+    .spinner-circle { width: 24px; height: 24px; border: 2.5px solid var(--border); border-top-color: var(--green-mid); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 8px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ADVISORY CARDS */
+    .adv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
+    @media(max-width: 599px) { .adv-grid { grid-template-columns: 1fr; } }
+    .advisory-card {
+      border-radius: var(--r-card); padding: 20px; position: relative; transition: transform .2s;
+    }
+    .advisory-card:hover { transform: translateY(-3px); }
+    .advisory-card.safe { background: var(--green-light); border: 1.5px solid #A5D6A7; }
+    .advisory-card.safe * { color: var(--green); }
+    .advisory-card.caution { background: var(--amber-light); border: 1.5px solid #FFD082; }
+    .advisory-card.caution * { color: var(--amber); }
+    .advisory-card.avoid { background: var(--red-light); border: 1.5px solid #FFBCBC; }
+    .advisory-card.avoid * { color: var(--red); }
+    
+    .adv-action { font-size: 12px; text-transform: uppercase; margin-bottom: 12px; display: block; font-weight: 600; }
+    .adv-icon { width:56px; height:56px; border-radius: 50%; display: flex; align-items:center; justify-content:center; font-size:24px; background: rgba(255,255,255,.5); margin-bottom: 12px; }
+    .adv-status { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+    .adv-reason { font-size: 13px; line-height: 1.4; opacity: .9; }
+    .adv-confidence { position: absolute; top: 16px; right: 16px; font-size: 12px; font-weight: 600; background: rgba(255,255,255,.5); padding: 2px 8px; border-radius: 12px; }
+
+    /* SOIL */
+    .soil-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-card); padding: 20px 24px; margin-bottom: 24px; }
+    .soil-hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;}
+    .soil-hd-title { font-size: 15px; font-weight: 600; }
+    .soil-hd-val { font-family: 'Teko', sans-serif; font-size: 26px; font-weight: 600; color: var(--green); line-height:1; }
+    .soil-track { height: 12px; background: #E8ECE5; border-radius: 6px; overflow: hidden; margin-bottom: 8px;}
+    #soil-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #E6930A 0%, #2D7A3A 60%, #1565C0 100%); transition: width .6s ease; }
+    .soil-lbls { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+
+    /* CALENDAR */
+    .cal-wrap { overflow-x: auto; padding-bottom: 12px; }
+    #calendar-strip { display: grid; gap: 8px; grid-template-columns: repeat(7, minmax(60px, 1fr)); width: 100%; min-width: 500px; margin-bottom: 12px;}
+    .day-chip {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: var(--r-chip);
+      padding: 12px 6px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; transition: all .2s;
+    }
+    .day-chip:hover { border-color: var(--green-mid); transform: translateY(-2px); }
+    .day-chip.today { border-color: var(--green-mid); border-width: 2px; background: var(--green-light); }
+    .day-name { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+    .day-num { font-family: 'Teko', sans-serif; font-size: 26px; font-weight: 600; line-height: 1; }
+    .day-icon { font-size: 18px; }
+    .day-temp { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .day-dots { display: flex; gap: 3px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot-safe { background: var(--green-mid); }
+    .dot-caution { background: var(--amber); }
+    .dot-avoid { background: var(--red); }
+    
+    #calendar-drawer {
+      display: none; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-card);
+      padding: 20px; margin-top: 12px; animation: fadeSlide .3s ease;
+    }
+    #calendar-drawer.open { display: block; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* SMS */
+    .sms-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-card); overflow: hidden; }
+    #btn-sms-toggle {
+      width: 100%; background: transparent; border: none; padding: 18px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'Mukta', sans-serif; font-size: 16px; font-weight: 600; color: var(--green); cursor: pointer;
+    }
+    #btn-sms-toggle:hover { background: var(--green-light); }
+    #sms-section { padding: 0 24px 24px; }
+    .sms-desc { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .sms-form { display: flex; flex-direction: column; gap: 16px; }
+    .sms-label { font-size: 13px; font-weight: 600; margin-bottom: 6px; display: block;}
+    .btn-sub { background: var(--green-mid); color: white; border-radius: 10px; padding: 14px; font-weight: 600; width: 100%; border:none; cursor:pointer;}
+    #sms-success { background: var(--green-light); border: 1px solid #A5D6A7; border-radius: 10px; padding: 12px 16px; color: var(--green); text-align: center; margin-top: 16px;}
+    .sms-note { font-size: 12px; color: var(--muted); text-align: center; margin-top: 16px;}
+
+    .footer { border-top: 1px solid var(--border); padding: 24px; margin-top: 40px; text-align: center; font-size: 13px; color: var(--muted); }
+    
+    /* Global fixes from original app css */
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body class="new-layout">
+
+  <!-- SECTION 1 -->
+  <div class="header-wrapper">
+    <div class="header-inner">
+      <div class="header-left">
+        <div class="logo-icon">🌾</div>
+        <div>
+          <div class="logo-text" data-i18n="app.title">FarmerCast</div>
+          <div class="logo-tag" data-i18n="app.tagline">Hyperlocal Crop Advisory for Farmers</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="lang-toggle">
+          <button class="lang-btn lang-btn--active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="hi">हि</button>
+          <button class="lang-btn" data-lang="mr">म</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <!-- SECTION 2 -->
+    <div class="hero-strip">
+      <div>
+        <div class="hero-loc">📍 <span id="city-name">Loading...</span></div>
+        <div class="hero-title" data-i18n="calendar.title">Today's Weather</div>
+        <div class="hero-pills">
+          <div class="hero-pill"><span class="val">🌡 <span id="hero-temp">--°C</span></span><span class="lbl">Temp</span></div>
+          <div class="hero-pill"><span class="val">💧 <span id="hero-humidity">--%</span></span><span class="lbl">Humidity</span></div>
+          <div class="hero-pill"><span class="val">💨 <span id="hero-wind">-- km/h</span></span><span class="lbl">Wind</span></div>
+          <div class="hero-pill"><span class="val">🌧 <span id="hero-rain">--%</span></span><span class="lbl">Rain</span></div>
+        </div>
+      </div>
+      <div class="hero-temp-big" id="hero-temp-big">--<sup>°</sup></div>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div class="two-col">
+      <div>
+        <div class="sec-title" data-i18n="location.or">Crop Selection</div>
+        <div class="crop-grid">
+          <button class="crop-btn crop-btn--active" data-crop-id="1"><span>🌾</span><span data-i18n="crop.wheat">Wheat</span></button>
+          <button class="crop-btn" data-crop-id="2"><span>🌿</span><span data-i18n="crop.cotton">Cotton</span></button>
+          <button class="crop-btn" data-crop-id="3"><span>🫘</span><span data-i18n="crop.soybean">Soybean</span></button>
+          <button class="crop-btn" data-crop-id="4"><span>🎋</span><span data-i18n="crop.sugarcane">Sugarcane</span></button>
+        </div>
+      </div>
+      <div>
+        <div class="sec-title" data-i18n="location.use_gps">Location</div>
+        <div class="loc-card">
+          <button class="btn-gps" id="btn-gps" data-i18n="location.use_gps">📍 Use My Location</button>
+          <div class="divider" data-i18n="location.or">or enter manually</div>
+          <div class="coords-row">
+            <div>
+              <label class="sms-label" data-i18n="location.lat">Lat</label>
+              <input class="c-input" id="input-lat" placeholder="21.1458">
+            </div>
+            <div>
+              <label class="sms-label" data-i18n="location.lon">Lon</label>
+              <input class="c-input" id="input-lon" placeholder="79.0882">
+            </div>
+          </div>
+          <button class="btn-adv" id="btn-get-advisory" data-i18n="location.get_advisory">🌤 Get Advisory</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div id="error-banner" class="hidden">⚠ <span id="error-text"></span></div>
+    <div id="loading-spinner" class="hidden">
+      <div class="spinner-circle"></div>
+      <div data-i18n="loading">Loading...</div>
+    </div>
+
+    <div id="results-section" class="hidden">
+      <!-- SECTION 5 -->
+      <div class="sec-title" data-i18n="location.get_advisory">Today's Advisory</div>
+      <div class="adv-grid" id="advisory-cards">
+        <div id="card-spray"></div>
+        <div id="card-irrigate"></div>
+        <div id="card-harvest"></div>
+      </div>
+
+      <!-- SECTION 6 -->
+      <div class="soil-card">
+        <div class="soil-hd">
+          <div class="soil-hd-title" data-i18n="soil.moisture">Soil Moisture</div>
+          <div class="soil-hd-val" id="soil-label">--%</div>
+        </div>
+        <div class="soil-track"><div id="soil-bar"></div></div>
+        <div class="soil-lbls">
+          <span>Dry</span><span>Optimal</span><span>Wet</span>
+        </div>
+      </div>
+
+      <!-- SECTION 7 -->
+      <div class="sec-title" data-i18n="calendar.title">7-Day Planning</div>
+      <div class="cal-wrap">
+        <div id="calendar-strip"></div>
+      </div>
+      <div id="calendar-drawer"></div>
+    </div>
+
+    <!-- SECTION 8 -->
+    <div class="sec-title" data-i18n="sms.register">SMS Alerts</div>
+    <div class="sms-card">
+      <button id="btn-sms-toggle"><span>📲 <span data-i18n="sms.register">Enable SMS</span></span> <span id="sms-toggle-icon">▼</span></button>
+      <div id="sms-section" class="hidden">
+        <div class="sms-desc" data-i18n="sms.register">Receive alerts daily at 6 AM</div>
+        <form id="sms-form" class="sms-form">
+          <div class="form-group">
+            <label class="sms-label" id="sms-name-lbl" data-i18n="sms.name">Name</label>
+            <input class="c-input" id="sms-name" required>
+          </div>
+          <div class="form-group">
+            <label class="sms-label" id="sms-phone-lbl" data-i18n="sms.phone">Mobile</label>
+            <input class="c-input" id="sms-phone" required>
+          </div>
+          <div class="form-group">
+            <label class="sms-label" id="sms-lang-lbl" data-i18n="sms.language">Language</label>
+            <select class="c-input" id="sms-lang">
+              <option value="en">English (en)</option>
+              <option value="hi">हिंदी (hi)</option>
+              <option value="mr">मराठी (mr)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-sub"><span data-i18n="sms.submit">Subscribe</span></button>
+        </form>
+        <div id="sms-success" class="hidden" data-i18n="sms.success">Success!</div>
+        <div class="sms-note">रोज सुबह 6 बजे · कभी भी बंद करें</div>
+      </div>
+    </div>
+
+    <div class="footer">🌾 FarmerCast © 2025 — Made for India's farmers</div>
+  </div>
+
+  <script type="module">
+    import { setLanguage, t, applyTranslations, currentLang } from './js/i18n.js';
+    import { fetchAdvisories } from './js/advisory.js';
+    import { fetchCalendar } from './js/calendar.js';
+
+    const API_BASE = window.location.origin;
+    let selectedCropId = 1;
+    let currentLat = null;
+    let currentLon = null;
+
+    (async () => {
+      const savedLang = localStorage.getItem('fc_lang') ?? 'en';
+      await setLanguage(savedLang);
+      highlightLangBtn(savedLang);
+      bindEvents();
+    })();
+
+    function bindEvents() {
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const lang = btn.dataset.lang;
+          await setLanguage(lang);
+          highlightLangBtn(lang);
+          if (currentLat !== null) triggerFetch();
+        });
+      });
+
+      document.querySelectorAll('.crop-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.crop-btn').forEach(b => b.classList.remove('crop-btn--active'));
+          btn.classList.add('crop-btn--active');
+          selectedCropId = Number(btn.dataset.cropId);
+          if (currentLat !== null) triggerFetch();
+        });
+      });
+
+      document.getElementById('btn-gps')?.addEventListener('click', () => {
+        if (!navigator.geolocation) return showError(t('error.location'));
+        navigator.geolocation.getCurrentPosition(pos => {
+          currentLat = pos.coords.latitude; currentLon = pos.coords.longitude;
+          document.getElementById('input-lat').value = currentLat.toFixed(4);
+          document.getElementById('input-lon').value = currentLon.toFixed(4);
+          triggerFetch();
+          reverseGeocode(currentLat, currentLon);
+        }, () => showError(t('error.location')));
+      });
+
+      document.getElementById('btn-get-advisory')?.addEventListener('click', () => {
+        const lat = parseFloat(document.getElementById('input-lat').value);
+        const lon = parseFloat(document.getElementById('input-lon').value);
+        if (isNaN(lat) || isNaN(lon)) return showError('Enter valid lat and lon.');
+        currentLat = lat; currentLon = lon;
+        triggerFetch();
+        reverseGeocode(lat, lon);
+      });
+
+      document.getElementById('btn-sms-toggle')?.addEventListener('click', () => {
+        const sec = document.getElementById('sms-section');
+        if (sec.classList.contains('hidden')) {
+          sec.classList.remove('hidden');
+          document.getElementById('sms-toggle-icon').textContent = '▲';
+        } else {
+          sec.classList.add('hidden');
+          document.getElementById('sms-toggle-icon').textContent = '▼';
+        }
+      });
+    }
+
+    function reverseGeocode(lat, lon) {
+      fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`)
+        .then(r => r.json())
+        .then(d => {
+          const city = d.address?.city ?? d.address?.town ?? d.address?.village ?? '';
+          const state = d.address?.state ?? '';
+          if (city) document.getElementById('city-name').textContent = city + (state ? ', ' + state : '');
+        }).catch(() => {});
+    }
+
+    async function triggerFetch() {
+      document.getElementById('loading-spinner').classList.remove('hidden');
+      document.getElementById('error-banner').classList.add('hidden');
+      try {
+        const [advisories, calendar] = await Promise.all([
+          fetchAdvisories(selectedCropId, currentLat, currentLon, API_BASE),
+          fetchCalendar(selectedCropId, currentLat, currentLon, API_BASE)
+        ]);
+        
+        updateWeatherHero(calendar[0]?.weather);
+        
+        // We override renderAllAdvisories and renderCalendar with the new DOM logic inline
+        // Advisory Cards
+        renderNewAdvisories(advisories);
+        
+        // Calendar
+        renderNewCalendar(calendar);
+
+        const sm = calendar[0]?.estimatedSoilMoisture ?? 0;
+        document.getElementById('soil-bar').style.width = Math.max(0, Math.min(100, sm)) + '%';
+        document.getElementById('soil-label').textContent = Math.round(sm) + '%';
+        
+        document.getElementById('results-section').classList.remove('hidden');
+      } catch (err) {
+        showError(t('error.fetch'));
+      } finally {
+        document.getElementById('loading-spinner').classList.add('hidden');
+      }
+    }
+
+    function updateWeatherHero(weather) {
+      if (!weather) return;
+      const temp = Math.round(weather.temperature ?? 0);
+      document.getElementById('hero-temp').textContent = temp + '°C';
+      document.getElementById('hero-temp-big').innerHTML = temp + '<sup>°</sup>';
+      document.getElementById('hero-humidity').textContent = Math.round(weather.humidity ?? 0) + '%';
+      document.getElementById('hero-wind').textContent = Math.round(weather.windSpeedKmh ?? 0) + ' km/h';
+      document.getElementById('hero-rain').textContent = Math.round(weather.rainProbability ?? 0) + '%';
+    }
+
+    // Since the new UI requires new class names specifically handled here to bypass the old advisory.js logic
+    const statusMap = { SAFE: {c:'safe', i:'✓'}, CAUTION: {c:'caution', i:'⚠'}, AVOID: {c:'avoid', i:'✗'} };
+    function renderNewAdvisories(advisories) {
+      const lang = currentLang();
+      ['spray','irrigate','harvest'].forEach(act => {
+        const adv = advisories[act];
+        if (!adv) return;
+        const stKey = (adv.status || 'SAFE').toUpperCase();
+        const sc = statusMap[stKey] || statusMap.SAFE;
+        const reason = lang === 'hi' ? adv.reasonHindi : lang === 'mr' ? adv.reasonMarathi : adv.reasonEnglish;
+        document.getElementById('card-' + act).innerHTML = `
+          <div class="advisory-card ${sc.c}">
+            <div class="adv-confidence">${adv.confidencePercent}%</div>
+            <div class="adv-action">${t('advisory.' + act)}</div>
+            <div class="adv-icon">${sc.i}</div>
+            <div class="adv-status">${t('status.' + stKey.toLowerCase()) || stKey}</div>
+            <div class="adv-reason">${reason}</div>
+          </div>
+        `;
+      });
+    }
+
+    function renderNewCalendar(days) {
+      const strip = document.getElementById('calendar-strip');
+      strip.innerHTML = '';
+      days.forEach((day, i) => {
+        const d = new Date(day.date);
+        const ds = ["SUN","MON","TUE","WED","THU","FRI","SAT"][d.getDay()];
+        const wS = worst([day.sprayAdvisory?.status, day.irrigateAdvisory?.status, day.harvestAdvisory?.status]);
+        const sClass = wS === 'AVOID' ? 'dot-avoid' : wS === 'CAUTION' ? 'dot-caution' : 'dot-safe';
+        
+        const chip = document.createElement('div');
+        chip.className = 'day-chip' + (i === 0 ? ' today' : '');
+        chip.innerHTML = `
+          <div class="day-name">${ds}</div>
+          <div class="day-num">${d.getDate()}</div>
+          <div class="day-temp">${Math.round(day.weather?.temperature||0)}°</div>
+          <div class="day-dots"><div class="dot ${sClass}"></div></div>
+        `;
+        strip.appendChild(chip);
+      });
+    }
+
+    function worst(arr) {
+      const priority = { AVOID: 3, CAUTION: 2, SAFE: 1 };
+      return arr.filter(Boolean).map(s=>s.toUpperCase()).sort((a,b) => priority[b] - priority[a])[0] || 'SAFE';
+    }
+
+    function showError(msg) {
+      document.getElementById('error-text').textContent = msg;
+      document.getElementById('error-banner').classList.remove('hidden');
+    }
+    function highlightLangBtn(lang) {
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('lang-btn--active', btn.dataset.lang === lang));
+    }
+  </script>
+</body>
+</html>

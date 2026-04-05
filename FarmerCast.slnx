@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="FarmerCast.API/FarmerCast.API.csproj" />
+  <Project Path="FarmerCast.Tests/FarmerCast.Tests.csproj" />
+</Solution>

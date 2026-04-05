@@ -1,0 +1,6 @@
+@FarmerCast.API_HostAddress = http://localhost:5104
+
+GET {{FarmerCast.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
